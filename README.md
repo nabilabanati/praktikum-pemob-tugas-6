@@ -1,16 +1,59 @@
-# h1d023086_tugas6
+# Tugas 6 Praktikum Pemrograman Mobile 
 
-A new Flutter project.
+## Identitas
 
-## Getting Started
+Nama : Nabila Rizki Banati
 
-This project is a starting point for a Flutter application.
+NIM : H1D023086
 
-A few resources to get you started if this is your first Flutter project:
+Shift Awal : C
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Shift Baru : D
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Penjelasan Proses Passing Data
+
+### 1. User memasukkan data melalui TextField yang terhubung dengan controller. Data dikumpulkan menggunakan `TextEditingController`.
+```dart
+final _namaMhsController = TextEditingController();
+final _nimController = TextEditingController();
+final _thnLahirController = TextEditingController(); 
+```
+
+### 2. Ketika tombol "Simpan" ditekan, data diambil dari `TextEditingController` dan umur dihitung berdasarkan tahun sekarang.
+```dart
+String namaMhs = _namaMhsController.text;
+String nim = _nimController.text;
+int thnLahir = int.parse(_thnLahirController.text);
+int umur = DateTime.now().year - thnLahir;
+```
+
+### 4. Class `TampilData` menerima data melalui constructor dengan keyword `required`.
+```dart
+class TampilData extends StatelessWidget {
+  final String namaMhs;
+  final String nim;
+  final String thnLahir;
+  final String umur;
+
+  const TampilData({
+    Key? key,
+    required this.namaMhs,
+    required this.nim,
+    required this.thnLahir,
+    required this.umur,
+  }) : super(key: key);
+```
+
+
+### 5. Data yang sudah diterima ditampilkan menggunakan widget `Text` dengan string interpolation.
+```dart
+Text('NIM: $nim')
+Text('Tahun Lahir: $thnLahir')
+Text('Umur: $umur')
+```
+
+## Screenshot
+
+!["form_data"](docs/form_mhs.jpg)
+
+!["tampil_data"](docs/detail_mhs.jpg)
